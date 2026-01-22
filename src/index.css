@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Base colors - Cinematic dark theme */
+    --background: 250 25% 5%;
+    --foreground: 0 0% 95%;
+    
+    /* Fire/Ember colors - More vibrant */
+    --fire-primary: 18 100% 50%;
+    --fire-glow: 35 100% 65%;
+    --fire-deep: 5 100% 45%;
+    --fire-ember: 25 100% 55%;
+    
+    /* Water/Wade colors - More vibrant */
+    --water-primary: 195 100% 50%;
+    --water-glow: 190 100% 75%;
+    --water-deep: 220 80% 45%;
+    --water-cyan: 180 100% 60%;
+    
+    /* Element City colors */
+    --city-purple: 270 50% 20%;
+    --city-deep: 260 40% 8%;
+    --city-glow: 280 60% 50%;
+    
+    /* UI colors */
+    --card: 260 30% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 260 30% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 18 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 195 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 260 20% 15%;
+    --muted-foreground: 260 10% 60%;
+    --accent: 280 60% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 20% 20%;
+    --input: 260 20% 15%;
+    --ring: 18 100% 50%;
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 260 30% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 18 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 20% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 260 20% 20%;
+    --sidebar-ring: 18 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+  
+  .font-cinematic {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+@layer utilities {
+  /* Text Gradients */
+  .text-gradient-fire {
+    background: linear-gradient(135deg, hsl(var(--fire-deep)), hsl(var(--fire-primary)), hsl(var(--fire-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-water {
+    background: linear-gradient(135deg, hsl(var(--water-deep)), hsl(var(--water-primary)), hsl(var(--water-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-combined {
+    background: linear-gradient(135deg, hsl(var(--fire-primary)), hsl(var(--accent)), hsl(var(--water-primary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow Effects */
+  .glow-fire {
+    box-shadow: 0 0 20px hsl(var(--fire-primary) / 0.5), 
+                0 0 40px hsl(var(--fire-glow) / 0.3),
+                0 0 60px hsl(var(--fire-deep) / 0.2);
+  }
+  
+  .glow-water {
+    box-shadow: 0 0 20px hsl(var(--water-primary) / 0.5), 
+                0 0 40px hsl(var(--water-glow) / 0.3),
+                0 0 60px hsl(var(--water-deep) / 0.2);
+  }
+  
+  .glow-combined {
+    box-shadow: 0 0 30px hsl(var(--fire-primary) / 0.3),
+                0 0 30px hsl(var(--water-primary) / 0.3),
+                0 0 60px hsl(var(--accent) / 0.2);
+  }
+  
+  /* Background Gradients */
+  .bg-dark-gradient {
+    background: linear-gradient(180deg, 
+      hsl(250 30% 4%) 0%, 
+      hsl(260 35% 7%) 30%,
+      hsl(270 40% 10%) 60%,
+      hsl(260 35% 8%) 100%);
+  }
+  
+  .bg-city-gradient {
+    background: linear-gradient(180deg,
+      hsl(var(--city-deep)) 0%,
+      hsl(var(--city-purple)) 50%,
+      hsl(250 30% 12%) 100%);
+  }
+  
+  .bg-fire-gradient {
+    background: linear-gradient(135deg,
+      hsl(var(--fire-deep) / 0.8),
+      hsl(var(--fire-primary) / 0.6),
+      hsl(var(--fire-glow) / 0.4));
+  }
+  
+  .bg-water-gradient {
+    background: linear-gradient(135deg,
+      hsl(var(--water-deep) / 0.8),
+      hsl(var(--water-primary) / 0.6),
+      hsl(var(--water-glow) / 0.4));
+  }
+  
+  /* Fire/Water Border Effects */
+  .border-fire {
+    border: 2px solid hsl(var(--fire-primary));
+    box-shadow: inset 0 0 20px hsl(var(--fire-primary) / 0.2),
+                0 0 20px hsl(var(--fire-primary) / 0.3);
+  }
+  
+  .border-water {
+    border: 2px solid hsl(var(--water-primary));
+    box-shadow: inset 0 0 20px hsl(var(--water-primary) / 0.2),
+                0 0 20px hsl(var(--water-primary) / 0.3);
+  }
+  
+  /* Glass Effects */
+  .glass-fire {
+    background: linear-gradient(135deg, 
+      hsl(var(--fire-primary) / 0.15),
+      hsl(var(--fire-glow) / 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--fire-primary) / 0.3);
+  }
+  
+  .glass-water {
+    background: linear-gradient(135deg,
+      hsl(var(--water-primary) / 0.15),
+      hsl(var(--water-glow) / 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--water-primary) / 0.3);
+  }
+  
+  .glass-dark {
+    background: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  /* Parchment Effect */
+  .parchment {
+    background: linear-gradient(135deg, 
+      hsl(35 30% 90%) 0%,
+      hsl(40 25% 85%) 50%,
+      hsl(35 30% 88%) 100%);
+    color: hsl(30 30% 20%);
+  }
+  
+  /* Animated Borders */
+  .animate-border-fire {
+    position: relative;
+  }
+  
+  .animate-border-fire::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, 
+      hsl(var(--fire-deep)),
+      hsl(var(--fire-primary)),
+      hsl(var(--fire-glow)),
+      hsl(var(--fire-primary)),
+      hsl(var(--fire-deep)));
+    background-size: 300% 300%;
+    animation: gradient-shift 3s ease infinite;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Flame Flicker */
+  .flame-flicker {
+    animation: flame-flicker 0.5s ease-in-out infinite alternate;
+  }
+  
+  @keyframes flame-flicker {
+    0% { 
+      filter: brightness(1) drop-shadow(0 0 10px hsl(var(--fire-primary)));
+      transform: scale(1) rotate(-1deg);
+    }
+    100% { 
+      filter: brightness(1.2) drop-shadow(0 0 20px hsl(var(--fire-glow)));
+      transform: scale(1.02) rotate(1deg);
+    }
+  }
+  
+  /* Water Ripple */
+  .water-ripple {
+    animation: water-ripple 2s ease-in-out infinite;
+  }
+  
+  @keyframes water-ripple {
+    0%, 100% { 
+      transform: scale(1);
+      filter: brightness(1);
+    }
+    50% { 
+      transform: scale(1.02);
+      filter: brightness(1.1);
+    }
+  }
+  
+  /* Floating animations */
+  .float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+  
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .float-medium {
+    animation: float-medium 4s ease-in-out infinite;
+  }
+  
+  @keyframes float-medium {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  /* Cinematic reveal */
+  .cinematic-reveal {
+    animation: cinematic-reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  
+  @keyframes cinematic-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(60px) scale(0.9);
+      filter: blur(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+  
+  /* Scroll indicator */
+  .scroll-indicator {
+    animation: bounce-soft 2s ease-in-out infinite;
+  }
+  
+  @keyframes bounce-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+}
